@@ -211,6 +211,11 @@ function planPage() {
   const display=(d)=>d.toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
   const invite=(p)=>['Date idea: ' + p.idea.title,display(p.start) + ' (' + p.data.duration + ' min)',p.data.place ? 'Meet at: ' + p.data.place : '',p.data.note,'Does that time work for you?'].filter(Boolean).join('\n');
   form.addEventListener('submit',(event)=>{event.preventDefault();const p=currentPlan();if(p)status.textContent=write(keys.plan,{...p.data,mood:select.value})?'Saved in this browser. Nothing was sent.':'The browser didn’t save your draft. You can still copy or download it.';});
+  $('open-night').addEventListener('click',()=>{
+    const p=currentPlan();if(!p)return;
+    if(write(keys.plan,{...p.data,mood:select.value})) location.assign('night.html');
+    else status.textContent='This browser blocked saving the plan. You can still try the sample evening.';
+  });
   $('copy-plan').addEventListener('click',()=>{const p=currentPlan();if(p)copy(invite(p),status,fallback,'Invite copied. Nothing was sent.');});
   const share=$('share-plan');
   if(typeof navigator.share==='function'){

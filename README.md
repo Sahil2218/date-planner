@@ -6,6 +6,7 @@ A mobile-friendly, multi-page static demo. Pick a mood or browse a catalog, filt
 - **Note** offers an editable, generic example letter.
 - **Moods** reveals a quick idea and links to the planner.
 - **Studio** lets you filter ideas and copy a two-option shortlist.
+- **Date Night** turns a saved plan into a timeline with directions, a checklist, a Plan B, and a 15-minute shift that can be undone. A sample date is available without entering anything.
 - **Plan** saves a local draft, copies or shares an invite, and downloads an `.ics` file.
 
 No account, backend, tracking, remote assets, or dependencies. Nothing is sent automatically. The letter, shortlist, and draft are stored in the current browser; users choose separately what to copy, share, or add to their calendar.
