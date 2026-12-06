@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#fff7ee"><meta name="description" content="A browser-local date planning demo."><title>Studio · Date Planner</title><link rel="stylesheet" href="styles.css"><script src="ideas.js" defer></script><script src="app.js" defer></script></head><body data-page="studio"><a class="skip" href="#content">Skip to content</a><main><nav class="site-nav" aria-label="Main navigation"><a class="wordmark" href="index.html"><span class="mark" aria-hidden="true">♡</span><span>Date Planner</span></a><div class="site-links"><a href="letter.html">Note</a><a href="moods.html">Moods</a><a href="studio.html" aria-current="page">Studio</a><a href="plan.html">Plan</a></div></nav><div class="page" id="content" tabindex="-1"><section class="page-intro" aria-labelledby="page-title"><p class="kicker">04 / The studio</p><h1 id="page-title">Find something that fits.</h1><p>Compare ideas by mood, budget, time and where you feel like going.</p></section><section class="date-lab" aria-labelledby="lab-heading">
+<div class="lab-head"><p class="kicker">The date studio</p><h2 id="lab-heading">Find a date that fits</h2><p>Set your limits. Pick an idea, or shortlist two and send both options.</p></div>
+<div class="lab-filter">
+<label>Mood<select id="lab-mood"><option value="">Any mood</option><option value="tired">Low energy</option><option value="hungry">Food first</option><option value="out">Something different</option></select></label>
+<label>Budget for two<select id="lab-budget"><option value="999999">Any budget</option><option value="0">Free</option><option value="500">Up to ₹500</option><option value="1000">Up to ₹1,000</option><option value="2000">Up to ₹2,000</option></select></label>
+<label>Time available<select id="lab-time"><option value="999999">Any duration</option><option value="60">Up to 1 hour</option><option value="90">Up to 90 minutes</option><option value="120">Up to 2 hours</option><option value="180">Up to 3 hours</option></select></label>
+<label>Where<select id="lab-where"><option value="">Anywhere</option><option value="home">At home</option><option value="indoors">Indoor outing</option><option value="outdoors">Outdoors</option></select></label>
+</div>
+<div class="lab-tools"><p id="lab-count" aria-live="polite"></p><button type="button" id="lab-reset">Reset filters</button></div>
+<div id="lab-list" class="lab-list"></div><button id="lab-more" type="button" hidden>Show more ideas</button>
+<aside class="lab-short" aria-labelledby="short-title">
+<p class="kicker">Make a shortlist</p><h3 id="short-title">A or B?</h3>
+<p id="short-help">Shortlist up to two ideas. The site makes a text you can send; replies stay in your own chat app.</p>
+<div id="short-items"></div><button type="button" id="short-copy" disabled>Copy both options</button><p id="short-status" role="status"></p>
+<textarea id="short-fallback" readonly hidden aria-label="Date options to copy" rows="6"></textarea>
+</aside>
+</section><nav class="page-route" aria-label="Journey navigation"><a href="moods.html"><small>← Previous</small>Moods</a><a href="plan.html"><small>Next →</small>Plan</a></nav></div><footer class="site-footer"><span>Date Planner · Public demo</span><a href="index.html">Home ↑</a></footer></main></body></html>

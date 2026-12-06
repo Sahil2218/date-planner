@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#fff7ee"><meta name="description" content="A browser-local date planning demo."><title>Plan · Date Planner</title><link rel="stylesheet" href="styles.css"><script src="ideas.js" defer></script><script src="app.js" defer></script></head><body data-page="plan"><a class="skip" href="#content">Skip to content</a><main><nav class="site-nav" aria-label="Main navigation"><a class="wordmark" href="index.html"><span class="mark" aria-hidden="true">♡</span><span>Date Planner</span></a><div class="site-links"><a href="letter.html">Note</a><a href="moods.html">Moods</a><a href="studio.html">Studio</a><a href="plan.html" aria-current="page">Plan</a></div></nav><div class="page" id="content" tabindex="-1"><section class="page-intro" aria-labelledby="page-title"><p class="kicker">05 / The plan</p><h1 id="page-title">Make it a date.</h1><p>Pick a time, save a draft, or take the plan into your own calendar.</p></section><section class="planner" id="planner" aria-labelledby="plan-heading">
+<div class="plan-intro"><div><p class="kicker">Make it a date</p><h2 id="plan-heading" tabindex="-1">When works for you?</h2><p id="planner-context" hidden></p><p>Pick a time, then send it as a suggestion. Nothing is sent from this page.</p></div></div>
+<div class="plan-choice"><label for="plan-idea">Date idea</label><select id="plan-idea" class="idea-select"></select></div><div class="reveal"><h3 id="selection-title"></h3><p id="selection-note"></p><ol id="selection-steps"></ol><p id="selection-backup" hidden></p></div><form id="plan-form">
+<div class="fields">
+<label>Date<input name="day" type="date" required></label>
+<label>Time<input name="clock" type="time" required></label>
+<label>How long?<select name="duration"><option value="45">45 minutes</option><option value="60" selected>1 hour</option><option value="90">1½ hours</option><option value="120">2 hours</option><option value="180">3 hours</option></select></label>
+<label>Meet at (optional)<input name="place" maxlength="120" placeholder="A café, home, or a surprise"></label>
+<label class="wide">Add a note (optional)<textarea name="note" maxlength="280" rows="2" placeholder="Wear comfy shoes?"></textarea></label>
+</div>
+<div class="plan-actions"><button class="primary" type="submit">Save on this device</button><button type="button" id="copy-plan">Copy invite</button><button type="button" id="share-plan" hidden>Share invite</button><button type="button" id="export-plan">Download calendar (.ics)</button></div>
+<p id="plan-status" role="status" aria-live="polite"></p>
+<textarea id="copy-fallback" aria-label="Invite text to copy" rows="6" readonly hidden></textarea>
+</form></section>
+<nav class="page-route" aria-label="Journey navigation"><a href="studio.html"><small>← Previous</small>Studio</a><a href="index.html"><small>Next →</small>Home</a></nav></div><footer class="site-footer"><span>Date Planner · Public demo</span><a href="index.html">Home ↑</a></footer></main></body></html>
