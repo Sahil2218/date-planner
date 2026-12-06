@@ -21,7 +21,8 @@ function dateNight() {
   } : { delay:0, backup:false, checks:{} };
   const status = $('night-status');
   const time = (d) => d.toLocaleTimeString(undefined, {hour:'numeric', minute:'2-digit'});
-  const date = start.toLocaleDateString(undefined, {weekday:'short', month:'short', day:'numeric'});
+  const dateLabel = (d) => d.toLocaleDateString(undefined, {weekday:'short', month:'short', day:'numeric'});
+  const dayKey = (d) => [d.getFullYear(), d.getMonth(), d.getDate()].join('-');
   const minute = (n) => new Date(+start + (state.delay + n) * 60000);
   const backup = idea.backup || ({
     tired:'Skip the outing and make chai, tea, or a cold drink at home.',
@@ -64,7 +65,10 @@ function dateNight() {
   function render() {
     const stops = state.backup ? backupStops : idea.steps;
     const minutes = state.backup ? Math.min(30, length) : length;
-    $('night-when').textContent = (demo ? 'Sample evening' : date) + ' · ' + time(minute(0)) + '–' + time(minute(minutes)) + (state.delay ? ' · +' + state.delay + ' min' : '');
+    const from = minute(0), to = minute(minutes);
+    const crossing = dayKey(from) !== dayKey(to);
+    const heading = demo ? 'Sample evening' : dateLabel(from);
+    $('night-when').textContent = heading + ' · ' + time(from) + '–' + (crossing ? dateLabel(to) + ' ' : '') + time(to) + (state.delay ? ' · +' + state.delay + ' min' : '');
     $('night-mode').textContent = state.backup ? 'Plan B is on' : 'Original plan';
     $('night-itinerary').textContent = state.backup ? 'A simpler evening' : idea.title;
     $('night-stops').replaceChildren(...stops.map((step, i) => row('stop', step, i, Math.floor(i * minutes / stops.length))));
